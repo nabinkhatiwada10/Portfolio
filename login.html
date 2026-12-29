@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page - Nabin</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Remixicons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: hsla(0, 0%, 100%, 0.4);
+            --glass-border-active: hsla(0, 0%, 100%, 0.9);
+            --accent-color: #ffffff;
+            --error-color: #ff5f5f;
+            --success-color: #4CAF50;
+            --transition-curve: cubic-bezier(0.7, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+            background-attachment: fixed;
+            color: #fff;
+            overflow: hidden;
+            padding-bottom: 60px;
+        }
+
+        .bg-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #2c3e50, #000000);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .glass-container {
+            position: relative;
+            width: 350px;
+            height: 650px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            z-index: 1;
+            transition: transform 0.6s var(--transition-curve), border-color 0.4s ease;
+        }
+
+        @media (min-width: 768px) {
+            .glass-container { width: 420px; height: 680px; }
+        }
+
+        .form-slider {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transform: translateX(-33.33%);
+            transition: transform 0.8s var(--transition-curve);
+        }
+
+        .glass-container.view-reset .form-slider { transform: translateX(0%); }
+        .glass-container.view-login .form-slider { transform: translateX(-33.33%); }
+        .glass-container.view-register .form-slider { transform: translateX(-66.66%); }
+
+        .form-box {
+            width: 33.33%;
+            height: 100%;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0.3;
+            transition: opacity 0.6s ease;
+        }
+
+        .glass-container.view-reset .reset-box,
+        .glass-container.view-login .login-box,
+        .glass-container.view-register .register-box {
+            opacity: 1;
+        }
+
+        .form-box h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            transition: opacity 0.4s ease, transform 0.4s ease, height 0.4s ease, margin 0.4s ease;
+        }
+
+        .input-group.hidden {
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            height: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .input-group input {
+            width: 100%;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            outline: none;
+            font-size: 0.95rem;
+            color: #fff;
+            padding: 0 50px 0 15px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: var(--glass-border-active);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .toggle-password { cursor: pointer; pointer-events: auto; }
+
+        .btn {
+            width: 100%;
+            height: 55px;
+            border: none;
+            border-radius: 15px;
+            background: #fff;
+            color: #000;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .btn:hover { background: #e0e0e0; transform: translateY(-2px); }
+
+        .extra-links {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0 20px;
+            font-size: 0.85rem;
+        }
+
+        .extra-links a, .switch-form a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .extra-links a:hover, .switch-form a:hover { opacity: 1; }
+        .switch-form { text-align: center; margin-top: 25px; font-size: 0.9rem; }
+
+        /* Password Validation Styling */
+        .pass-requirements {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: -10px;
+            margin-bottom: 15px;
+            padding-left: 5px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .pass-requirements.visible {
+            max-height: 100px;
+            opacity: 1;
+            margin-bottom: 20px;
+        }
+
+        .requirement { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; transition: color 0.3s ease; }
+        .requirement i { font-size: 0.8rem; }
+        .requirement.valid { color: var(--success-color); }
+        .requirement.invalid { color: var(--error-color); }
+
+        .error-msg {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin: -10px 0 10px;
+            text-align: center;
+            display: none;
+        }
+        .error-msg.show { display: block; }
+
+        footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 25px 0;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-text { font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); letter-spacing: 0.5px; font-weight: 300; }
+        .footer-text span { font-weight: 600; color: #fff; }
+
+        .glass-container.focused { border-color: var(--glass-border-active); transform: scale(1.01); }
+        body { overflow-x: hidden; overflow-y: auto; justify-content: flex-start; padding: 24px 16px 0; }
+        .wrapper { margin-top: auto; }
+        body > .pf-footer { margin-bottom: auto; }
+        .glass-container { width: min(350px, calc(100vw - 32px)); height: 680px; }
+        @media (min-width: 768px) { .glass-container { width: 420px; } }
+        .bg-blob { position: fixed; max-width: 90vw; }
+        .input-group input { font-size: 16px; }
+        .toggle-password { background: none; }
+        .btn:active { transform: scale(.97); }
+        .demo-note { position: absolute; top: 14px; width: 100%; text-align: center; font-size: .72rem; color: rgba(255,255,255,.6); }
+        @media (max-width: 400px) {
+            .form-box { padding: 40px 18px; }
+            .extra-links { flex-wrap: wrap; gap: 8px; }
+            .form-box h2 { font-size: 1.6rem; }
+        }
+    </style>
+<link rel="stylesheet" href="projects.css">
+</head>
+<body>
+
+    <div class="bg-blob"></div>
+
+    <div class="wrapper">
+        <div class="glass-container view-login" id="glassContainer">
+            <p class="demo-note">Demo only: please don't enter a real password.</p>
+            <div class="form-slider">
+                
+                <!-- RESET -->
+                <div class="form-box reset-box">
+                    <h2>Reset Access</h2>
+                    <p style="text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 25px;">Enter email for recovery.</p>
+                    <form id="resetForm">
+                        <div class="input-group">
+                            <input type="email" placeholder="Email Address" required>
+                            <i class="ri-mail-send-line input-icon"></i>
+                        </div>
+                        <button type="submit" class="btn">Send Link</button>
+                        <div class="switch-form">
+                            Remembered? <a href="#" onclick="switchView('view-login'); return false">Back to Login</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- LOGIN -->
+                <div class="form-box login-box">
+                    <h2>Welcome Back</h2>
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <input type="email" placeholder="Email Address" required>
+                            <i class="ri-mail-line input-icon"></i>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" placeholder="Password" class="password-field" required>
+                            <i class="ri-eye-off-line input-icon toggle-password"></i>
+                        </div>
+                        <div class="extra-links">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" style="accent-color: #fff;"> Remember
+                            </label>
+                            <a href="#" onclick="switchView('view-reset'); return false">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn">Sign In</button>
+                        <div class="switch-form">
+                            New here? <a href="#" onclick="switchView('view-register'); return false">Create Account</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- REGISTER -->
+                <div class="form-box register-box">
+                    <h2>Join Now</h2>
+                    <form id="registerForm">
+                        <div class="input-group">
+                            <input type="text" placeholder="Full Name" required>
+                            <i class="ri-user-smile-line input-icon"></i>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" placeholder="Email Address" required>
+                            <i class="ri-mail-line input-icon"></i>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="regPassword" placeholder="Create Password" required>
+                            <i class="ri-eye-off-line input-icon toggle-password"></i>
+                        </div>
+                        
+                        <div class="pass-requirements" id="passRequirements">
+                            <div class="requirement" id="reqLength"><i class="ri-checkbox-blank-circle-fill"></i> 8+ Characters</div>
+                            <div class="requirement" id="reqUpper"><i class="ri-checkbox-blank-circle-fill"></i> 1 Uppercase</div>
+                            <div class="requirement" id="reqNumber"><i class="ri-checkbox-blank-circle-fill"></i> 1 Number</div>
+                            <div class="requirement" id="reqSpecial"><i class="ri-checkbox-blank-circle-fill"></i> 1 Special Char</div>
+                        </div>
+
+                        <div class="input-group" id="confirmGroup">
+                            <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required>
+                            <i class="ri-lock-check-line input-icon"></i>
+                        </div>
+
+                        <div class="error-msg" id="registerError">Check password requirements</div>
+                        
+                        <button type="submit" class="btn">Register</button>
+                        <div class="switch-form">
+                            Have an account? <a href="#" onclick="switchView('view-login'); return false">Login</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+<footer class="pf-footer">
+    <a class="pf-back" href="index.html#work">← Back to Portfolio</a>
+    <p>Made with ☕️ and ❤️ by <strong>Nabin Khatiwada</strong></p>
+</footer>
+
+    <script>
+        const container = document.getElementById('glassContainer');
+        const regPassword = document.getElementById('regPassword');
+        const regConfirm = document.getElementById('regConfirmPassword');
+        const regError = document.getElementById('registerError');
+        const passRequirements = document.getElementById('passRequirements');
+        const confirmGroup = document.getElementById('confirmGroup');
+
+        function switchView(viewName) {
+            container.classList.remove('view-login', 'view-register', 'view-reset');
+            container.classList.add(viewName);
+            regError.classList.remove('show');
+            passRequirements.classList.remove('visible');
+            confirmGroup.classList.remove('hidden');
+            lockHiddenForms(viewName);
+        }
+
+        // Off-screen forms can't be reached with Tab
+        function lockHiddenForms(viewName) {
+            document.querySelectorAll('.form-box').forEach(box => {
+                box.inert = !box.classList.contains(viewName.replace('view-', '') + '-box');
+            });
+        }
+        lockHiddenForms('view-login');
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.btn');
+            btn.innerText = 'Signed in (demo)';
+            setTimeout(() => { this.reset(); btn.innerText = 'Sign In'; }, 2000);
+        });
+
+        // --- Focus Management for Requirements ---
+        regPassword.addEventListener('focus', () => {
+            passRequirements.classList.add('visible');
+        });
+
+        // --- Password Real-time Validation ---
+        function validate() {
+            const val = regPassword.value;
+            const confirmVal = regConfirm.value;
+            
+            const checks = {
+                length: val.length >= 8,
+                upper: /[A-Z]/.test(val),
+                number: /[0-9]/.test(val),
+                special: /[!@#$%^&*(),.?":{}|<>]/.test(val)
+            };
+
+            updateReq('reqLength', checks.length);
+            updateReq('reqUpper', checks.upper);
+            updateReq('reqNumber', checks.number);
+            updateReq('reqSpecial', checks.special);
+
+            const allRequirementsMet = checks.length && checks.upper && checks.number && checks.special;
+            const passwordsMatch = val === confirmVal && val !== "";
+
+            // UI Logic: Hide confirm and requirements if everything is perfect
+            if (allRequirementsMet && passwordsMatch) {
+                confirmGroup.classList.add('hidden');
+                passRequirements.classList.remove('visible');
+                regError.classList.remove('show');
+            } else {
+                confirmGroup.classList.remove('hidden');
+                if (regPassword === document.activeElement || val !== "") {
+                    passRequirements.classList.add('visible');
+                }
+            }
+        }
+
+        regPassword.addEventListener('input', validate);
+        regConfirm.addEventListener('input', validate);
+
+        function updateReq(id, isValid) {
+            const el = document.getElementById(id);
+            const icon = el.querySelector('i');
+            if(isValid) {
+                el.classList.add('valid');
+                el.classList.remove('invalid');
+                icon.className = 'ri-checkbox-circle-fill';
+            } else {
+                el.classList.remove('valid');
+                if(regPassword.value.length > 0) el.classList.add('invalid');
+                icon.className = 'ri-checkbox-blank-circle-fill';
+            }
+        }
+
+        // --- Interactions ---
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => container.classList.add('focused'));
+            input.addEventListener('blur', () => {
+                setTimeout(() => { 
+                    if (!document.activeElement || document.activeElement.tagName !== 'INPUT') {
+                        container.classList.remove('focused');
+                    }
+                }, 50);
+            });
+        });
+
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', () => {
+                const input = icon.previousElementSibling;
+                const isPass = input.type === 'password';
+                input.type = isPass ? 'text' : 'password';
+                icon.classList.toggle('ri-eye-off-line', !isPass);
+                icon.classList.toggle('ri-eye-line', isPass);
+            });
+        });
+
+        // --- Form Logic ---
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const val = regPassword.value;
+            const isValid = val.length >= 8 && /[A-Z]/.test(val) && /[0-9]/.test(val) && /[!@#$%^&*(),.?":{}|<>]/.test(val);
+            
+            if (!isValid) {
+                regError.innerText = "Check password requirements";
+                regError.classList.add('show');
+                passRequirements.classList.add('visible');
+                return;
+            }
+
+            if (val !== regConfirm.value) {
+                regError.innerText = "Passwords do not match";
+                regError.classList.add('show');
+                confirmGroup.classList.remove('hidden');
+                return;
+            }
+
+            regError.classList.remove('show');
+            const btn = this.querySelector('.btn');
+            btn.innerText = 'Creating Account...';
+            setTimeout(() => {
+                btn.innerText = 'Account Created (demo)';
+                setTimeout(() => { 
+                    this.reset(); 
+                    btn.innerText = 'Register'; 
+                    switchView('view-login'); 
+                }, 1000);
+            }, 1500);
+        });
+
+        document.getElementById('resetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.btn');
+            btn.innerText = 'Demo: no email sent';
+            setTimeout(() => { this.reset(); btn.innerText = 'Send Link'; switchView('view-login'); }, 2000);
+        });
+    </script>
+</body>
+</html>

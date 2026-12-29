@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  body{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background-color:#0f172a; /* Darker background for PC look */
+    padding: 20px;
+  }
+
+  .intro h1 {
+    color: #f8fafc;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+  }
+
+  /* PC को लागि ठूलो साइज */
+  .calculator{
+    width: 100%;
+    max-width: 400px; /* PC मा ठिक्क देखिने चौडाइ */
+    background-color:#1e293b;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Display Styling */
+  #display{
+    height: 100px;
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    font-size: 48px; /* ठूलो अक्षर */
+    text-align: right;
+    padding: 25px;
+    background-color:#020617;
+    color:#10b981; /* Green color for digital look */
+    border: none;
+    outline: none;
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .keys{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px; /* बटन बीचको ग्याप बढाइएको */
+  }
+
+  button{
+    height: 70px; /* बटनको उचाइ बढाइएको */
+    width: 100%;
+    font-size: 22px;
+    font-weight: 600;
+    border: none;
+    border-radius: 16px; /* modern rounded corners */
+    background-color:#334155;
+    color:#f1f5f9;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  button:hover{
+    background-color:#475569;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  .orange{
+    background-color:#f59e0b;
+    color: #000;
+  }
+
+  .orange:hover{
+    background-color:#fbbf24;
+  }
+
+  /* AC बटनको लागि छुट्टै रङ */
+  button[onclick="clearDisplay()"] {
+    background-color: #ef4444;
+  }
+  
+  button[onclick="clearDisplay()"]:hover {
+    background-color: #f87171;
+  }
+  .back-container {
+  display: flex;
+  justify-content: center;
+  margin: 60px 0;
+}
+
+/* Button Style */
+.back-button {
+  position: relative;
+  padding: 12px 28px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 12px;
+  
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  transition: all 0.35s ease;
+  overflow: hidden;
+}
+
+/* Glow Effect */
+.back-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+/* Hover */
+.back-button:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.back-button:hover::before {
+  opacity: 1;
+}
+
+/* Click effect */
+.back-button:active {
+  transform: scale(0.97);
+}
+
+  .calculator{ position:relative; }
+  .screen-wrap{ position:relative; }
+  #back-btn{ position:absolute; top:6px; left:8px; width:auto; height:30px; padding:0 10px; font-size:16px; border-radius:8px; background:transparent; color:#94a3b8; }
+  @media (max-width:420px){
+    body{ padding:16px 10px 0; }
+    .intro h1{ font-size:2rem; }
+    .calculator{ padding:14px; }
+    .keys{ gap:9px; }
+    button{ height:60px; font-size:20px; }
+    #display{ font-size:36px; padding:25px 16px 12px; }
+  }
+  @media (max-height:620px){ button{ height:48px; } #display{ height:80px; font-size:32px; } }
+</style>
+
+<link rel="stylesheet" href="projects.css">
+</head>
+
+<body>
+
+<div class="intro pf-enter">
+  <h1> Calculator</h1>
+</div>
+
+<div class="calculator pf-enter">
+  <div class="screen-wrap">
+    <input id="display" type="text" readonly placeholder="0" aria-label="Calculator display">
+    <button type="button" id="back-btn" aria-label="Delete last character" onclick="backspace()">⌫</button>
+  </div>
+
+  <div class="keys">
+    <button onclick="clearDisplay()" class="orange">AC</button>
+    <button onclick="appendToDisplay('(')">(</button>
+    <button onclick="appendToDisplay(')')">)</button>
+    <button onclick="appendToDisplay('/')" class="orange">÷</button>
+
+    <button onclick="appendToDisplay('7')">7</button>
+    <button onclick="appendToDisplay('8')">8</button>
+    <button onclick="appendToDisplay('9')">9</button>
+    <button onclick="appendToDisplay('*')" class="orange">×</button>
+
+    <button onclick="appendToDisplay('4')">4</button>
+    <button onclick="appendToDisplay('5')">5</button>
+    <button onclick="appendToDisplay('6')">6</button>
+    <button onclick="appendToDisplay('-')" class="orange">-</button>
+
+    <button onclick="appendToDisplay('1')">1</button>
+    <button onclick="appendToDisplay('2')">2</button>
+    <button onclick="appendToDisplay('3')">3</button>
+    <button onclick="appendToDisplay('+')" class="orange">+</button>
+
+    <button onclick="appendToDisplay('.')">.</button>
+    <button onclick="appendToDisplay('0')">0</button>
+    <button onclick="appendToDisplay('%')">%</button>
+    <button onclick="calculate()" class="orange">=</button>
+  </div>
+</div>
+<script>
+const display = document.getElementById("display");
+let justSolved = false;
+
+function appendToDisplay(input){
+  // After "=" or an error, a new number starts fresh; an operator continues
+  if (display.value === "Error" || (justSolved && /[0-9.(]/.test(input))) display.value = "";
+  justSolved = false;
+  display.value += input;
+  display.scrollLeft = display.scrollWidth;
+}
+
+function clearDisplay(){
+  display.value = "";
+  justSolved = false;
+}
+
+function backspace(){
+  display.value = display.value === "Error" ? "" : display.value.slice(0, -1);
+  justSolved = false;
+}
+
+// Small safe parser used instead of eval()
+function evaluate(text){
+  let i = 0;
+  const peek = () => text[i];
+  function expression(){
+    let value = term();
+    while (peek() === "+" || peek() === "-") {
+      const op = text[i++];
+      value = op === "+" ? value + term() : value - term();
+    }
+    return value;
+  }
+  function term(){
+    let value = unary();
+    while (i < text.length && "*/%(".includes(peek())) {
+      const op = peek() === "(" ? "*" : text[i++];   // 2(3) means 2 × 3
+      const next = unary();
+      value = op === "*" ? value * next : op === "/" ? value / next : value % next;
+    }
+    return value;
+  }
+  function unary(){
+    if (peek() === "-") { i++; return -unary(); }
+    if (peek() === "+") { i++; return unary(); }
+    let value = primary();
+    // "%" is a percentage unless a number follows it (then it is remainder)
+    while (peek() === "%" && !/[0-9.(]/.test(text[i + 1] || "")) { i++; value /= 100; }
+    return value;
+  }
+  function primary(){
+    if (peek() === "(") {
+      i++;
+      const value = expression();
+      if (text[i++] !== ")") throw new Error("Missing )");
+      return value;
+    }
+    const match = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(text.slice(i));
+    if (!match) throw new Error("Expected a number");
+    i += match[0].length;
+    return Number(match[0]);
+  }
+  const result = expression();
+  if (i < text.length || !Number.isFinite(result)) throw new Error("Invalid");
+  return Number(result.toPrecision(12));   // 0.1 + 0.2 shows 0.3
+}
+
+function calculate(){
+  if (!display.value) return;
+  try { display.value = evaluate(display.value); }
+  catch (error) { display.value = "Error"; }
+  justSolved = true;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[0-9.+\-*\/%()]$/.test(e.key)) appendToDisplay(e.key);
+  else if (e.key === "Enter" || e.key === "=") calculate();
+  else if (e.key === "Backspace") backspace();
+  else if (e.key === "Escape") clearDisplay();
+  else return;
+  e.preventDefault();
+});
+</script>
+
+<footer class="pf-footer">
+    <a class="pf-back" href="index.html#work">← Back to Portfolio</a>
+    <p>Made with ☕️ and ❤️ by <strong>Nabin Khatiwada</strong></p>
+</footer>
+
+
+</body>
+</html>

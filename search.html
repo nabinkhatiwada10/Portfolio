@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Hub</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #0f172a, #020617);
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+/* WRAPPER */
+.wrapper {
+    text-align: center;
+}
+
+/* HEADER */
+h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+/* GRID */
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 220px);
+    gap: 20px;
+    justify-content: center;
+}
+
+/* CARD */
+.box {
+    backdrop-filter: blur(18px);
+    background: rgba(255,255,255,0.05);
+    border-radius: 18px;
+    padding: 20px;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.box:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0, 198, 255, 0.2);
+}
+
+/* LOGO */
+.box img {
+    width: 42px;
+    margin-bottom: 10px;
+}
+
+/* TEXT */
+p {
+    margin-bottom: 10px;
+}
+
+/* INPUT */
+input {
+    padding: 10px;
+    width: 70%;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* INPUT FOCUS */
+input:focus {
+    outline: 2px solid #00c6ff;
+}
+
+/* BUTTON */
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.footer span {
+    color: #00c6ff;
+    font-weight: bold;
+}
+
+body { flex-direction: column; padding: 32px 16px 0; }
+.wrapper { width: 100%; max-width: 700px; margin: auto 0; }
+.container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.box { animation: pf-in .5s ease backwards; }
+.box:nth-child(2) { animation-delay: .07s; } .box:nth-child(3) { animation-delay: .14s; }
+.box:nth-child(4) { animation-delay: .21s; } .box:nth-child(5) { animation-delay: .28s; } .box:nth-child(6) { animation-delay: .35s; }
+.box img { height: 42px; object-fit: contain; transition: transform .3s ease; }
+.box:hover img { transform: scale(1.15) rotate(-6deg); }
+form { display: flex; gap: 6px; }
+input { flex: 1; min-width: 0; font-size: 16px; }
+button { min-width: 40px; }
+button:active { transform: scale(.92); }
+.open-link { display: block; padding: 10px; border-radius: 10px; color: #fff; text-decoration: none; background: linear-gradient(135deg, #00c6ff, #0072ff); }
+@media (max-width: 700px) { .container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .box { padding: 16px 10px; } }
+@media (max-width: 460px) { .container { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 32px; } }
+</style>
+
+<link rel="stylesheet" href="projects.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <h1>⚡ Search Hub</h1>
+    <p class="tagline">Search faster across your favorite platforms</p>
+
+    <div class="container">
+
+        <!-- Google -->
+        <div class="box">
+            <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" alt="">
+            <p>Google</p>
+            <form action="https://www.google.com/search" target="_blank">
+                <input type="text" name="q" placeholder="Search Google..." aria-label="Search Google" required>
+                <button aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
+            </form>
+        </div>
+
+        <!-- YouTube -->
+        <div class="box">
+            <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="">
+            <p>YouTube</p>
+            <form action="https://www.youtube.com/results" target="_blank">
+                <input type="text" name="search_query" placeholder="Search YouTube..." aria-label="Search YouTube" required>
+                <button aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
+            </form>
+        </div>
+
+        <!-- Facebook -->
+        <div class="box">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Facebook_Logo_2023.png" alt="">
+            <p>Facebook</p>
+            <form action="https://www.facebook.com/search/top/" target="_blank">
+                <input type="text" name="q" placeholder="Search Facebook..." aria-label="Search Facebook" required>
+                <button aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
+            </form>
+        </div>
+
+        <!-- Wikipedia -->
+        <div class="box">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Wikipedia-logo.png" alt="">
+            <p>Wikipedia</p>
+            <form action="https://en.wikipedia.org/wiki/Special:Search" target="_blank">
+                <input type="text" name="search" placeholder="Search Wikipedia..." aria-label="Search Wikipedia" required>
+                <button aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
+            </form>
+        </div>
+
+        <!-- ChatGPT -->
+        <div class="box">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="">
+            <p>ChatGPT</p>
+            <form action="https://chatgpt.com/" target="_blank">
+                <input type="text" name="q" placeholder="Ask ChatGPT..." aria-label="Ask ChatGPT">
+                <button aria-label="Open ChatGPT"><i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+            </form>
+        </div>
+
+        <!-- Gemini -->
+        <div class="box">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Google-gemini-icon.svg" alt="">
+            <p>Gemini</p>
+            <a class="open-link" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini →</a>
+        </div>
+
+    </div>
+
+
+
+</div>
+
+<footer class="pf-footer">
+    <a class="pf-back" href="index.html#work">← Back to Portfolio</a>
+    <p>Made with ☕️ and ❤️ by <strong>Nabin Khatiwada</strong></p>
+</footer>
+
+</body>
+</html>
