@@ -1,7 +1,7 @@
 
 # Nabin Khatiwada 👋
 
-### Aspiring Developer | Nepal 🇳🇵
+### Student | Nepal 🇳🇵
 
 > Turning curiosity into code and ideas into reality.
 
